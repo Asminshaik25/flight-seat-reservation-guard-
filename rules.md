@@ -47,7 +47,16 @@ against before merging.
   5x after the fix, passed every time.
 
 ### Finding 2
-- **What the agent generated:**
-- **What was wrong with it:**
-- **How I found it:**
-- **The fix:**
+### Finding 2: CI failed even though local tests passed
+- **What the agent generated:** n/a — this was a CI configuration issue,
+  not an app.py bug. The GitHub Actions workflow ran `pytest -v` directly.
+- **What was wrong with it:** locally I always ran `python -m pytest -v`,
+  which adds the current folder to Python's import path automatically.
+  Plain `pytest -v` on GitHub's runner didn't do this, so
+  `from app import app, reset_db` failed with ModuleNotFoundError even
+  though app.py was committed and present in the repo.
+- **How I found it:** GitHub Actions showed a red X on every push. Opened
+  the Actions tab, expanded the pytest step logs, and saw the import
+  traceback — same code, different environment, different result.
+- **The fix:** changed the workflow's run command from `pytest -v` to
+  `python -m pytest -v`. Reran the workflow — green checkmark, 8 passed.
