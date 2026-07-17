@@ -15,4 +15,4 @@ jobs:
       - name: Install dependencies
         run: pip install fastapi uvicorn pytest httpx
       - name: Run test suite
-        run: pytest -v
+        run: python -m pytest -v
